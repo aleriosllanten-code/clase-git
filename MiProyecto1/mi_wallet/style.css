@@ -1,0 +1,254 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+header {
+    background: hsl(130, 94%, 48%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0 0 15px 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+    padding: 5px 10px;
+    background: #73d383;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background: #73d383;
+}
+
+main {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+main h2 {
+    color: #73d383;
+    margin-top: 0;
+}
+
+footer {
+    background: #ddd;
+    padding: 10px;
+    text-align: center;
+    border-radius: 10px;
+    font-size: 14px;
+}
+/* --- BOTONES DE ACCIÓN --- */
+.wallet-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.action-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.07); /* Fondo semi-transparente */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    padding: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse por encima del botón */
+.action-btn:hover {
+    background: rgba(138, 43, 226, 0.2); /* Toque morado al hacer hover */
+    border-color: #8a2be2;
+    transform: translateY(-2px);
+}
+
+.action-btn .icon {
+    font-size: 20px;
+}
+
+/* --- HISTORIAL DE TRANSACCIONES --- */
+.wallet-history {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.wallet-history h3 {
+    color: #fff;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.transaction-item:last-child {
+    border-bottom: none; /* Quita la línea a la última transacción */
+}
+
+.tx-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tx-icon {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 8px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.tx-info h4 {
+    color: #fff;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.tx-info p {
+    color: #888;
+    margin: 2px 0 0 0;
+    font-size: 12px;
+}
+
+.tx-amount {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* Colores dinámicos para gastos e ingresos */
+.expense .tx-amount {
+    color: #ff4a5a; /* Rojo para gastos */
+}
+
+.income .tx-amount {
+    color: #2ed573; /* Verde para ingresos */
+}/* --- BOTONES DE ACCIÓN --- */
+.wallet-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.action-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.07); /* Fondo semi-transparente */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    padding: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse por encima del botón */
+.action-btn:hover {
+    background: rgba(138, 43, 226, 0.2); /* Toque morado al hacer hover */
+    border-color: #8a2be2;
+    transform: translateY(-2px);
+}
+
+.action-btn .icon {
+    font-size: 20px;
+}
+
+/* --- HISTORIAL DE TRANSACCIONES --- */
+.wallet-history {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.wallet-history h3 {
+    color: #fff;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.transaction-item:last-child {
+    border-bottom: none; /* Quita la línea a la última transacción */
+}
+
+.tx-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tx-icon {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 8px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.tx-info h4 {
+    color: #fff;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.tx-info p {
+    color: #888;
+    margin: 2px 0 0 0;
+    font-size: 12px;
+}
+
+.tx-amount {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* Colores dinámicos para gastos e ingresos */
+.expense .tx-amount {
+    color: #ff4a5a; /* Rojo para gastos */
+}
+
+.income .tx-amount {
+    color: #2ed573; /* Verde para ingresos */
+}
