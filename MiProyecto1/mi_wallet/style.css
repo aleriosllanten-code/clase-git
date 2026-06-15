@@ -2,11 +2,11 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 20px;
-    background: #f5f5f5;
+    background: #051309;
 }
 
 header {
-    background: hsl(130, 94%, 48%);
+    background: #8ef7a8;
     color: white;
     padding: 20px;
     border-radius: 10px;
@@ -18,18 +18,36 @@ header h1 {
 }
 
 nav a {
-    color: white;
+    color: rgb(169, 235, 94);
     text-decoration: none;
     margin-right: 15px;
     padding: 5px 10px;
-    background: #73d383;
+    background: #90e2a9;
     border-radius: 5px;
 }
 
 nav a:hover {
-    background: #73d383;
+    background: #66e77b;
+
 }
 
+<ul class="list-group mb-4">
+    <li class="list-group-item">
+        <h5>Depósito Inicial</h5>
+        <p class="text-success mb-1">+$5000</p>
+        <small>15/05/2026</small>
+    </li>
+    
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <span class="contact-info"><strong>Juan Pérez</strong></span>
+            <p class="text-danger mb-1">-$1500</p>
+            <small>16/05/2026</small>
+        </div>
+        
+        <button class="btn btn-enviar">Enviar dinero</button>
+    </li>
+</ul>
 main {
     background: white;
     padding: 20px;
@@ -38,217 +56,662 @@ main {
 }
 
 main h2 {
-    color: #73d383;
+    color: #68f37f;
     margin-top: 0;
 }
 
 footer {
-    background: #ddd;
+    background: #b2e9ad;
     padding: 10px;
     text-align: center;
     border-radius: 10px;
     font-size: 14px;
 }
-/* --- BOTONES DE ACCIÓN --- */
-.wallet-actions {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin: 25px 0;
+button.mi-boton {
+    background: #90e2a9;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: background 0.2s ease;
 }
 
-.action-btn {
-    flex: 1;
-    background: rgba(255, 255, 255, 0.07); /* Fondo semi-transparente */
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    color: #fff;
-    padding: 12px;
-    font-size: 14px;
-    cursor: pointer;
+button.mi-boton:hover {
+    background: #66e77b; 
+}
+.form-control:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(59, 125, 216, 0.12);
+    background: #FFFFFF;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.input-group-text {
+    background: #FAFBFD;
+    border: 1.5px solid #D4DBE8;
+}
+
+/* === Alerts === */
+.alert {
+    border-radius: 8px;
+    border: none;
+    border-left: 4px solid transparent;
+    animation: slideIn 0.3s ease-out;
+}
+
+.alert-success {
+    background: #E9F5EF;
+    color: #0B5035;
+    border-left-color: #1A9C62;
+}
+
+.alert-danger {
+    background: #FEF0F0;
+    color: #7B1C1C;
+    border-left-color: #BE2C2C;
+}
+
+/* === Cards === */
+.card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: var(--card-shadow);
+    background: #FFFFFF;
+}
+
+.card-header {
+    background: var(--gradient);
+    color: white;
+    border-radius: 14px 14px 0 0 !important;
+    padding: 20px 25px;
+    border: none;
+}
+
+.card-header h4,
+.card-header h5 {
+    margin: 0;
+    font-weight: 600;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0.3px;
+}
+.modal-header {
+    background: var(--gradient);
+    color: white;
+    border: none;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+.back-btn {
+    background: #EEF2FA;
+    color: var(--primary);
+    border: none;
+    border-radius: 8px;
+    padding: 11px 15px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: all 0.3s ease;
+    width: 100%;
+    justify-content: center;
+    margin-top: 15px;
+    letter-spacing: 0.2px;
+    font-size: 0.92rem;
 }
 
-/* Efecto al pasar el mouse por encima del botón */
-.action-btn:hover {
-    background: rgba(138, 43, 226, 0.2); /* Toque morado al hacer hover */
-    border-color: #8a2be2;
-    transform: translateY(-2px);
+.back-btn:hover {
+    background: #DDE6F5;
+    color: var(--secondary);
+}
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-.action-btn .icon {
-    font-size: 20px;
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-/* --- HISTORIAL DE TRANSACCIONES --- */
-.wallet-history {
-    background: rgba(255, 255, 255, 0.03);
+.login-container {
+    max-width: 400px;
+    width: 100%;
+    background: white;
     border-radius: 16px;
-    padding: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.07);
+    padding: 45px 40px;
+    animation: slideUp 0.6s ease-out;
 }
 
-.wallet-history h3 {
-    color: #fff;
-    margin-top: 0;
+.login-container .form-control {
+    border: 1.5px solid #DDE2EC;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header i {
+    font-size: 2.8rem;
+    color: var(--primary);
     margin-bottom: 15px;
-    font-size: 16px;
+}
+
+.login-header h2 {
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: -0.5px;
+}
+
+.login-header p {
+    color: #64748B;
+    font-size: 0.93rem;
+}
+
+.btn-login {
+    background: var(--gradient);
+    border: none;
+    padding: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    color: white;
+    letter-spacing: 0.4px;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(10, 20, 50, 0.35);
+    color: white;
+}
+
+.back-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.back-link a {
+    color: var(--secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.back-link a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* ===========================
+   MENU
+   =========================== */
+.saldo-card {
+    background: var(--gradient-dark);
+    color: white;
+    border-radius: 16px;
+    padding: 36px 30px;
+    text-align: center;
+    margin-bottom: 28px;
+    box-shadow: 0 20px 52px rgba(10, 20, 50, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.saldo-card::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -40px;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(48, 230, 139, 0.14) 0%, transparent 68%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.saldo-card::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: -30px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(48, 230, 139, 0.07) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.saldo-card h5 {
+    opacity: 0.55;
+    font-size: 0.75rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
     font-weight: 500;
+}
+
+.saldo-card .saldo-amount {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: #E8EEF8;
+}
+
+.menu-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.menu-btn {
+    background: white;
+    border: none;
+    border-left: 4px solid transparent;
+    border-radius: 12px;
+    padding: 18px 22px;
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+    transition: all 0.22s ease;
+    box-shadow: 0 2px 10px rgba(10, 20, 50, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 1rem;
+}
+
+.menu-btn i {
+    font-size: 1.2rem;
+    color: var(--secondary);
+    width: 22px;
+    text-align: center;
+}
+
+.menu-btn:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(10, 20, 50, 0.11);
+    color: var(--primary);
+    border-left-color: var(--secondary);
+}
+
+.logout-btn {
+    background: transparent;
+    color: #8B96A8;
+    border: 1.5px solid #D4DBE8;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.logout-btn:hover {
+    background: #FEF0F0;
+    border-color: #BE2C2C;
+    color: #BE2C2C;
+}
+
+.deposit-container {
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+.btn-deposit {
+    background: linear-gradient(135deg, #0C6B4E 0%, #0D9268 100%);
+    border: none;
+    padding: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    color: white;
+    letter-spacing: 0.3px;
+}
+
+.btn-deposit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(12, 107, 78, 0.32);
+    color: rgb(111, 245, 58);
+.send-container {
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.contact-item {
+    background: white;
+    border: 1.5px solid #E4EAF3;
+    border-radius: 12px;
+    padding: 15px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.22s ease;
+}
+
+.contact-item:hover {
+    border-color: var(--secondary);
+    box-shadow: 0 4px 16px rgba(60, 233, 69, 0.1);
+    transform: translateX(3px);
+}
+
+.contact-info strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 3px;
+    font-size: 0.97rem;
+}
+
+.contact-info small {
+    color: #64748B;
+    font-size: 0.82rem;
+}
+
+.btn-select {
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    font-size: 0.87rem;
+}
+
+.btn-select:hover {
+    box-shadow: 0 6px 18px rgba(10, 20, 50, 0.25);
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: transparent;
+    color: #94A3B8;
+    border: 1.5px solid #E4EAF3;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    margin-left: 8px;
+}
+
+.btn-delete:hover {
+    background: #FEF0F0;
+    border-color: #BE2C2C;
+    color: #BE2C2C;
+}
+
+.btn-add-contact {
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    width: 100%;
+    font-weight: 600;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.3px;
+}
+
+.btn-add-contact:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(10, 20, 50, 0.28);
+}
+
+.no-contacts {
+    text-align: center;
+    padding: 35px;
+    color: #97fc9c;
+}
+
+.no-contacts i {
+    font-size: 2.5rem;
+    color: #37f580;
+    margin-bottom: 15px;
+    display: block;
+}
+
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.saldo-header {
+    background: var(--gradient-dark);
+    color: rgb(8, 248, 20);
+    border-radius: 14px;
+    padding: 28px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 14px 36px rgba(10, 20, 50, 0.22);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.saldo-header::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -30px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(59, 125, 216, 0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.saldo-header h5 {
+    font-size: 0.75rem;
+    opacity: 0.55;
+    margin-bottom: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.saldo-header .saldo-amount {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #E8EEF8;
 }
 
 .transaction-item {
+    border-bottom: 1px solid #EDF1F7;
+    padding: 16px 0;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    align-items: flex-start;
+    transition: all 0.2s ease;
 }
 
-.transaction-item:last-child {
-    border-bottom: none; /* Quita la línea a la última transacción */
+.transaction-item:last-child { border-bottom: none; }
+
+.transaction-item:hover {
+    background: #F6F9FE;
+    padding-left: 12px;
+    padding-right: 6px;
+    margin-left: -12px;
+    margin-right: -6px;
+    border-radius: 8px;
 }
 
-.tx-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+.transaction-info { flex: 1; }
 
-.tx-icon {
-    background: rgba(255, 255, 255, 0.07);
-    padding: 8px;
-    border-radius: 10px;
-    font-size: 18px;
-}
-
-.tx-info h4 {
-    color: #fff;
-    margin: 0;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.tx-info p {
-    color: #888;
-    margin: 2px 0 0 0;
-    font-size: 12px;
-}
-
-.tx-amount {
+.transaction-info h6 {
     font-weight: 600;
-    font-size: 15px;
+    color: var(--primary);
+    margin-bottom: 4px;
+    font-size: 0.95rem;
 }
 
-/* Colores dinámicos para gastos e ingresos */
-.expense .tx-amount {
-    color: #ff4a5a; /* Rojo para gastos */
+.transaction-info p {
+    margin: 0;
+    font-size: 0.87rem;
+    color: #64748B;
 }
 
-.income .tx-amount {
-    color: #2ed573; /* Verde para ingresos */
-}/* --- BOTONES DE ACCIÓN --- */
-.wallet-actions {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin: 25px 0;
+.transaction-amount {
+    text-align: right;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.3px;
 }
 
-.action-btn {
-    flex: 1;
-    background: rgba(255, 255, 255, 0.07); /* Fondo semi-transparente */
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    color: #fff;
-    padding: 12px;
-    font-size: 14px;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.3s ease;
+.amount-ingreso { color: #0C6B4E; }
+.amount-egreso  { color: #BE2C2C; }
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #1bd367;
 }
 
-/* Efecto al pasar el mouse por encima del botón */
-.action-btn:hover {
-    background: rgba(138, 43, 226, 0.2); /* Toque morado al hacer hover */
-    border-color: #8a2be2;
-    transform: translateY(-2px);
-}
-
-.action-btn .icon {
-    font-size: 20px;
-}
-
-/* --- HISTORIAL DE TRANSACCIONES --- */
-.wallet-history {
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 16px;
-    padding: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.wallet-history h3 {
-    color: #fff;
-    margin-top: 0;
+.empty-state i {
+    font-size: 2.5rem;
+    color: #CBD5E1;
     margin-bottom: 15px;
-    font-size: 16px;
-    font-weight: 500;
+    display: block;
 }
 
-.transaction-item {
-    display: flex;
-    justify-content: space-between;
+/* ===========================
+   LANDING (index.html)
+   =========================== */
+.hero-content {
+    text-align: center;
+    color: white;
+    animation: slideUp 0.6s ease-out;
+    padding: 60px 20px;
+}
+
+.version-tag {
+    display: inline-flex;
     align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.transaction-item:last-child {
-    border-bottom: none; /* Quita la línea a la última transacción */
-}
-
-.tx-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.tx-icon {
-    background: rgba(255, 255, 255, 0.07);
-    padding: 8px;
-    border-radius: 10px;
-    font-size: 18px;
-}
-
-.tx-info h4 {
-    color: #fff;
-    margin: 0;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.tx-info p {
-    color: #888;
-    margin: 2px 0 0 0;
-    font-size: 12px;
-}
-
-.tx-amount {
+    gap: 9px;
+    background: transparent;
+    border: 1px solid rgba(59, 125, 216, 0.28);
+    color: rgba(147, 184, 232, 0.80);
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-size: 0.70rem;
     font-weight: 600;
-    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
 }
 
-/* Colores dinámicos para gastos e ingresos */
-.expense .tx-amount {
-    color: #ff4a5a; /* Rojo para gastos */
+.version-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--secondary);
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
-.income .tx-amount {
-    color: #2ed573; /* Verde para ingresos */
+@keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.35; }
+}
+
+.hero-icon {
+    font-size: 3.4rem;
+    margin-bottom: 18px;
+    color: var(--secondary);
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: -1px;
+}
+
+.hero-content > p {
+    font-size: 1.1rem;
+    margin-bottom: 32px;
+    opacity: 0.65;
+}
+
+.hero-feature-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 38px;
+}
+
+.hero-feature-list li {
+    font-size: 0.98rem;
+    margin-bottom: 13px;
+    opacity: 0.78;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.hero-feature-list i {
+    color: var(--secondary);
+    width: 18px;
+    text-align: center;
+}
+
+.btn-landing {
+    background: var(--gradient);
+    color: white;
+    padding: 14px 38px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 26px rgba(10, 20, 50, 0.42);
+    letter-spacing: 0.3px;
+}
+
+.btn-landing:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(10, 20, 50, 0.54);
+    color: white;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+    .saldo-card, .saldo-header { padding: 24px 18px; }
+    .saldo-card .saldo-amount,
+    .saldo-header .saldo-amount { font-size: 2.1rem; }
+    .transaction-item { flex-direction: column; }
+    .transaction-amount { text-align: left; margin-top: 8px; }
 }
